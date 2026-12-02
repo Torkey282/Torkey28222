@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A Little Piece of Our Story</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="locked">
+    <!-- Background: floating stars + confetti layer -->
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <canvas id="confetti" aria-hidden="true"></canvas>
+
+    <!-- Progress bar + music button (shown after the surprise opens) -->
+    <div class="progress" aria-hidden="true">
+      <span id="progressBar"></span>
+    </div>
+    <button
+      id="musicBtn"
+      class="music"
+      aria-label="Play music"
+      title="Play / pause music"
+      hidden
+    >
+      ♪
+    </button>
+    <audio id="bgm" loop preload="none"></audio>
+
+    <!-- 1. WELCOME SCREEN -->
+    <section id="welcome" class="welcome">
+      <p class="kicker">Someone Special Was Born Today...</p>
+      <h1>Happy Birthday,<br /><span data-name></span>!</h1>
+      <p class="sub">I made something special just for you.</p>
+      <button id="openBtn" class="glow-btn">Open Your Surprise</button>
+    </section>
+
+    <main id="main" hidden>
+      <!-- 2. PHOTO GALLERY (filled by script.js) -->
+      <section id="gallery" class="panel">
+        <h2>Our Memories</h2>
+        <p class="lead">Tap a photo to see it bigger.</p>
+        <div id="polaroids" class="polaroids"></div>
+      </section>
+
+      <!-- 3. APPRECIATION CARDS (filled by script.js) -->
+      <section id="appreciate" class="panel">
+        <h2>Little Things I Appreciate About You</h2>
+        <p class="lead">Tap a card to flip it.</p>
+        <div id="cards" class="cards"></div>
+      </section>
+
+      <!-- 4. FINAL SURPRISE: ENVELOPE + LETTER -->
+      <section id="finale" class="panel finale">
+        <h2>The Final Surprise</h2>
+        <div id="envelope" class="envelope" aria-hidden="true">
+          <div class="flap"></div>
+          <div class="pocket"></div>
+        </div>
+        <button id="letterBtn" class="glow-btn">One Last Thing...</button>
+
+        <article id="letter" class="letter" aria-live="polite"></article>
+
+        <div id="ending" class="ending" hidden>
+          <p class="signoff"></p>
+          <button id="wishBtn" class="glow-btn">Make a Wish</button>
+          <p id="wishText" class="wish-text" hidden>Happy Birthday ya SASY✨</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Lightbox -->
+    <div
+      id="lightbox"
+      class="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Photo viewer"
+      hidden
+    >
+      <button class="lb-close" aria-label="Close photo">×</button>
+      <button class="lb-nav lb-prev" aria-label="Previous photo">‹</button>
+      <figure class="lb-fig">
+        <div class="lb-photo" id="lbPhoto"></div>
+        <figcaption id="lbCaption"></figcaption>
+      </figure>
+      <button class="lb-nav lb-next" aria-label="Next photo">›</button>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
